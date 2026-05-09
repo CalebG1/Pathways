@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg-0: #05060a;
+  --color-bg-1: #0b0d14;
+  --color-bg-2: #11141d;
+  --color-panel: rgba(15, 18, 28, 0.78);
+  --color-panel-border: rgba(255, 255, 255, 0.08);
+  --color-fg: #e6e8ee;
+  --color-fg-muted: #9aa3b2;
+  --color-accent: #4fc3f7;
+  --color-accent-strong: #7dd3fc;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: radial-gradient(
+      120% 80% at 50% 0%,
+      rgba(79, 195, 247, 0.06) 0%,
+      transparent 60%
+    ),
+    var(--color-bg-0);
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow: hidden;
+}
+
+/* react-globe.gl renders its tooltip into the document; style it to match the panel */
+.scene-tooltip {
+  background: rgba(10, 12, 18, 0.85) !important;
+  color: var(--color-fg) !important;
+  border: 1px solid var(--color-panel-border) !important;
+  padding: 6px 10px !important;
+  border-radius: 8px !important;
+  font: 500 13px/1.2 var(--font-sans) !important;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  pointer-events: none;
+}
+
+/* Subtle scrollbars inside the panel */
+.thin-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+.thin-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 4px;
+}
+.thin-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
